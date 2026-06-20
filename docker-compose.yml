@@ -1,0 +1,20 @@
+services:
+  # Container 1: Container lỗi - không giới hạn tài nguyên
+  attacker_no_limit:
+    image: fedora
+    container_name: resource_bad
+    command: sh -c "md5sum /dev/zero"
+    restart: unless-stopped
+
+  # Container 2: Container an toàn hơn - có giới hạn tài nguyên
+  victim_with_limit:
+    image: fedora
+    container_name: resource_safe
+    command: sh -c "md5sum /dev/zero"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+          pids: 100
